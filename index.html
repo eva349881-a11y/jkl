@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>QuarthCloob · старая адаптивная шапка</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== CSS ПЕРЕМЕННЫЕ ===== */
+        :root {
+            --bg-light: #f9f5f0;
+            --text-light: #1e2b3a;
+            --bg-dark: #1a1a2e;
+            --text-dark: #eef2f9;
+            --accent: #ff4d6d;
+            --accent-gradient: linear-gradient(135deg, #ff4d6d, #ff8e53);
+            --card-bg-light: rgba(255, 255, 255, 0.7);
+            --card-bg-dark: rgba(30, 35, 50, 0.8);
+            --border-light: rgba(255, 100, 100, 0.2);
+            --border-dark: rgba(255, 120, 120, 0.15);
+            --shadow-light: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+            --shadow-dark: 0 20px 40px -12px rgba(0, 0, 0, 0.5);
+            --border-radius-card: 32px;
+            --border-radius-btn: 60px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: var(--bg-light);
+            color: var(--text-light);
+            min-height: 100vh;
+            transition: background 0.3s, color 0.2s;
+            line-height: 1.5;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255, 200, 200, 0.15) 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, rgba(200, 180, 255, 0.1) 0%, transparent 50%);
+        }
+
+        body.dark {
+            background: var(--bg-dark);
+            color: var(--text-dark);
+            background-image: radial-gradient(circle at 10% 20%, rgba(255, 80, 80, 0.1) 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, rgba(120, 100, 200, 0.15) 0%, transparent 50%);
+        }
+
+        /* ===== ШАПКА (ЕДИНАЯ ДЛЯ ВСЕХ) ===== */
+        .header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 0.8rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        body.dark .header {
+            background: rgba(10, 15, 28, 0.8);
+            border-bottom-color: var(--border-dark);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+        }
+
+        .desktop-nav {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: inherit;
+            font-weight: 600;
+            font-size: 1rem;
+            opacity: 0.9;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+            white-space: nowrap;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .nav-link i {
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .nav-link:hover {
+            opacity: 1;
+            border-bottom-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .ip-block {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 100, 100, 0.1);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 100, 100, 0.3);
+            flex-shrink: 0;
+        }
+
+        .ip-address {
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .theme-btn {
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: rgba(255, 255, 240, 0.2);
+            transition: 0.2s;
+            flex-shrink: 0;
+            color: inherit;
+        }
+
+        .theme-btn:hover {
+            background: rgba(255, 100, 100, 0.3);
+            transform: rotate(20deg);
+        }
+
+        /* ===== АДАПТАЦИЯ ШАПКИ ДЛЯ МОБИЛЬНЫХ (СТАРЫЙ СТИЛЬ) ===== */
+        @media (max-width: 800px) {
+            .header {
+                padding: 0.6rem 1rem;
+            }
+            .desktop-nav {
+                gap: 1rem;
+            }
+            .nav-link span {
+                display: none; /* прячем полный текст */
+            }
+            .nav-link i {
+                font-size: 1.3rem;
+            }
+            .nav-link::after {
+                content: attr(data-short); /* показываем короткую подпись */
+                margin-left: 0.2rem;
+            }
+            .ip-block {
+                padding: 0.2rem 0.8rem;
+            }
+            .ip-address {
+                font-size: 1rem;
+            }
+            .theme-btn {
+                font-size: 1.5rem;
+                width: 35px;
+                height: 35px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .logo {
+                font-size: 1.2rem;
+            }
+            .nav-link i {
+                font-size: 1.1rem;
+            }
+            .nav-link::after {
+                font-size: 0.9rem;
+            }
+            .ip-address {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* ===== ОСНОВНОЙ МАКЕТ ===== */
+        .main-layout {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        /* Левое меню (десктоп) */
+        .section-menu {
+            flex: 0 0 260px;
+            background: var(--card-bg-light);
+            backdrop-filter: blur(14px);
+            border-radius: var(--border-radius-card);
+            padding: 1.5rem 0.5rem;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-light);
+            height: fit-content;
+        }
+
+        body.dark .section-menu {
+            background: var(--card-bg-dark);
+            border-color: var(--border-dark);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .section-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 1rem 1.8rem;
+            margin: 0.2rem 0;
+            border: none;
+            background: transparent;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: inherit;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .section-btn.active {
+            background: linear-gradient(95deg, rgba(255, 80, 80, 0.2), rgba(255, 160, 80, 0.2));
+            opacity: 1;
+            border-left: 5px solid var(--accent);
+            font-weight: 700;
+        }
+
+        .section-btn:hover {
+            opacity: 1;
+            background: rgba(255, 120, 120, 0.15);
+        }
+
+        /* Контентная область */
+        .content-area {
+            flex: 1;
+            min-height: 500px;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Сетка товаров */
+        .donate-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+        }
+
+        .donate-card {
+            background: var(--card-bg-light);
+            backdrop-filter: blur(8px);
+            border-radius: var(--border-radius-card);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-light);
+            transition: 0.25s ease;
+        }
+
+        body.dark .donate-card {
+            background: var(--card-bg-dark);
+            border-color: var(--border-dark);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .donate-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 30px 40px -10px rgba(255, 65, 108, 0.3);
+        }
+
+        .card-info {
+            flex: 1;
+        }
+
+        .title-with-icon {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+
+        .title-with-icon i {
+            font-size: 2.4rem;
+            width: 2.4rem;
+            text-align: center;
+            color: var(--accent);
+            filter: drop-shadow(0 4px 8px rgba(255, 80, 80, 0.3));
+        }
+
+        .card-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .price-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.6;
+            margin-bottom: 2px;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .buy-button {
+            background: var(--accent-gradient);
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 0.8rem 2rem;
+            border-radius: var(--border-radius-btn);
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(255, 65, 108, 0.3);
+            transition: 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            white-space: nowrap;
+        }
+
+        .buy-button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 25px rgba(255, 65, 108, 0.5);
+        }
+
+        /* Модальное окно */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 30px 60px rgba(255, 70, 70, 0.3);
+            border: 1px solid rgba(255, 100, 100, 0.4);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        body.dark .modal {
+            background: rgba(20, 25, 40, 0.98);
+            border-color: rgba(255, 120, 120, 0.4);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.8rem;
+            font-size: 2rem;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: 0.2s;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .modal-icon i {
+            font-size: 3.2rem;
+            color: var(--accent);
+        }
+
+        .modal-header h2 {
+            font-size: 2.2rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal-price {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal-field {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-field label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            opacity: 0.8;
+        }
+
+        .modal-field input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 100, 100, 0.5);
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+            color: inherit;
+        }
+
+        body.dark .modal-field input {
+            background: rgba(30, 35, 55, 0.7);
+            border-color: rgba(255, 120, 120, 0.5);
+        }
+
+        .modal-field input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 65, 108, 0.3);
+        }
+
+        .checkbox-field {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 1.8rem 0;
+        }
+
+        .checkbox-field input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .modal-submit {
+            background: var(--accent-gradient);
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.4rem;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 8px 18px rgba(255, 65, 108, 0.3);
+            transition: 0.2s;
+        }
+
+        .modal-submit:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 25px rgba(255, 65, 108, 0.5);
+        }
+
+        /* Страница поддержки */
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        .support-card {
+            background: var(--card-bg-light);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-light);
+            transition: 0.25s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        body.dark .support-card {
+            background: var(--card-bg-dark);
+            border-color: var(--border-dark);
+        }
+
+        .support-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+        }
+
+        .support-card i {
+            font-size: 3.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .support-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .support-card p {
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .support-card .contact-info {
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            word-break: break-all;
+        }
+
+        .support-note {
+            background: rgba(255, 220, 220, 0.3);
+            border-radius: 30px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 1.1rem;
+            border-left: 5px solid var(--accent);
+        }
+
+        body.dark .support-note {
+            background: rgba(40, 40, 66, 0.5);
+        }
+
+        .bg-glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle at 20% 20%, rgba(255, 100, 100, 0.2), transparent 70%);
+            bottom: 0;
+            right: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body.dark .bg-glow {
+            background: radial-gradient(circle at 80% 10%, rgba(180, 60, 60, 0.2), transparent 70%);
+        }
+
+        /* Стили для правил */
+        .rules-container {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 2rem 2.5rem;
+            border: 1px solid rgba(255, 120, 120, 0.3);
+            box-shadow: 0 20px 40px -12px rgba(255, 80, 80, 0.2);
+        }
+
+        body.dark .rules-container {
+            background: rgba(20, 25, 40, 0.7);
+            border-color: #ff777750;
+        }
+
+        .rules-section {
+            margin-bottom: 2rem;
+        }
+        .rules-section h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #d64040;
+            margin-bottom: 1rem;
+            border-left: 6px solid #ff5e5e;
+            padding-left: 1rem;
+        }
+        body.dark .rules-section h3 {
+            color: #ffaeae;
+        }
+        .rules-section h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1rem 0 0.5rem;
+            color: var(--accent);
+        }
+        .rules-section ul, .rules-section ol {
+            padding-left: 2rem;
+            margin: 0.5rem 0;
+        }
+        .rules-section li {
+            margin: 0.4rem 0;
+            line-height: 1.5;
+            font-size: 1rem;
+        }
+        .rule-note {
+            background: rgba(255, 220, 220, 0.3);
+            border-radius: 20px;
+            padding: 1rem 2rem;
+            font-style: italic;
+            border-left: 5px solid #ff4f4f;
+            margin-top: 1.5rem;
+        }
+        body.dark .rule-note {
+            background: #282842;
+        }
+        .rules-section p {
+            margin: 0.5rem 0;
+        }
+
+        /* ===== АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ (СТАРЫЙ СТИЛЬ) ===== */
+        @media (max-width: 900px) {
+            .main-layout {
+                flex-direction: column;
+                padding: 0 1rem;
+                margin: 1rem auto;
+            }
+            .section-menu {
+                display: none; /* скрываем левое меню на мобильных */
+            }
+            .donate-grid {
+                grid-template-columns: 1fr; /* одна колонка */
+                gap: 1.2rem;
+            }
+            .donate-card {
+                padding: 1.2rem 1.5rem;
+            }
+            .title-with-icon i {
+                font-size: 2rem;
+                width: 2rem;
+            }
+            .card-info h3 {
+                font-size: 1.6rem;
+            }
+            .price {
+                font-size: 1.6rem;
+            }
+            .buy-button {
+                padding: 0.6rem 1.2rem;
+                font-size: 1rem;
+            }
+            .page-title {
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+            }
+            .support-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <!-- Единая шапка для всех устройств (адаптируется через CSS) -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">QuarthCloob</div>
+            <div class="desktop-nav">
+                <!-- data-short — короткая подпись для мобильных, полный текст в span -->
+                <a href="https://vk.ru/club236631021" class="nav-link" target="_blank" rel="noopener" data-short="VK"><i class="fab fa-vk"></i><span>Группа VK</span></a>
+                <a href="javascript:void(0)" class="nav-link" id="supportTab" data-short="Подд."><i class="fas fa-headset"></i><span>Техподдержка</span></a>
+                <a href="javascript:void(0)" class="nav-link" id="rulesTab" data-short="Прав."><i class="fas fa-scroll"></i><span>Правила</span></a>
+                <a href="https://t.me/Quarthclub" class="nav-link" target="_blank" rel="noopener" data-short="TG"><i class="fab fa-telegram"></i><span>Telegram</span></a>
+            </div>
+            <div class="ip-block">
+                <span class="ip-address" onclick="copyIP()" title="Скопировать IP">mc.QuаrthCloob.net</span>
+                <button class="theme-btn" id="themeToggle">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <!-- Левое меню (десктоп) -->
+        <aside class="section-menu">
+            <button class="section-btn active" data-page="privileges"><i class="fas fa-crown"></i> Привилегии</button>
+            <button class="section-btn" data-page="don-currency"><i class="fas fa-gem"></i> Рубины</button>
+            <button class="section-btn" data-page="cases"><i class="fas fa-box"></i> Кейсы</button>
+            <button class="section-btn" data-page="other"><i class="fas fa-ellipsis-h"></i> Разное</button>
+        </aside>
+
+        <main class="content-area" id="contentArea"></main>
+    </div>
+
+    <!-- Модальное окно -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <div class="modal-header">
+                <div class="modal-icon" id="modalIcon"></div>
+                <h2 id="modalTitle">Покупка</h2>
+            </div>
+            <div class="modal-price" id="modalPrice">0 ₽</div>
+            <div class="modal-field">
+                <label>Ник игрока</label>
+                <input type="text" id="nickname" placeholder="Ваш ник в Minecraft">
+            </div>
+            <div class="modal-field">
+                <label>Электронная почта</label>
+                <input type="email" id="email" placeholder="your@email.com">
+            </div>
+            <div class="checkbox-field">
+                <input type="checkbox" id="agree">
+                <label for="agree">Я согласен с правилами и обработкой данных</label>
+            </div>
+            <button class="modal-submit" id="modalSubmit">Оплатить</button>
+        </div>
+    </div>
+
+    <script>
+        // Тема
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        function setThemeIcon() {
+            themeToggle.textContent = body.classList.contains('dark') ? '☀️' : '🌙';
+        }
+
+        function toggleTheme() {
+            body.classList.toggle('dark');
+            setThemeIcon();
+        }
+
+        themeToggle.addEventListener('click', toggleTheme);
+        setThemeIcon();
+
+        // Копирование IP
+        window.copyIP = function() {
+            const ip = document.querySelector('.ip-address').innerText;
+            navigator.clipboard?.writeText(ip).then(() => {
+                alert('IP скопирован: ' + ip);
+            }).catch(() => alert('Не удалось скопировать :('));
+        };
+
+        // Модальное окно
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const modalIcon = document.getElementById('modalIcon');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalSubmit = document.getElementById('modalSubmit');
+
+        function openModal(productName, price, iconHtml) {
+            modalTitle.innerText = `Покупка ${productName}`;
+            modalPrice.innerText = price;
+            modalIcon.innerHTML = iconHtml || '<i class="fas fa-box"></i>';
+            modalOverlay.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modalOverlay.style.display = 'none';
+            document.getElementById('nickname').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('agree').checked = false;
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        modalSubmit.addEventListener('click', () => {
+            const nick = document.getElementById('nickname').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const agree = document.getElementById('agree').checked;
+
+            if (!nick || !email || !agree) {
+                alert('Пожалуйста, заполните ник и email, а также подтвердите согласие.');
+                return;
+            }
+            if (!email.includes('@') || !email.includes('.')) {
+                alert('Введите корректный email.');
+                return;
+            }
+            alert(`Заявка отправлена!\nТовар: ${modalTitle.innerText}\nНик: ${nick}\nEmail: ${email}\nЧек будет отправлен на почту.`);
+            closeModal();
+        });
+
+        document.getElementById('contentArea').addEventListener('click', (e) => {
+            const buyBtn = e.target.closest('.buy-button');
+            if (buyBtn) {
+                const card = buyBtn.closest('.donate-card');
+                if (card) {
+                    const titleElem = card.querySelector('.card-info h3');
+                    const priceElem = card.querySelector('.price');
+                    const iconElem = card.querySelector('.title-with-icon i');
+                    if (titleElem && priceElem) {
+                        const productName = titleElem.innerText.trim();
+                        const price = priceElem.innerText.trim();
+                        const iconHtml = iconElem ? iconElem.outerHTML : '<i class="fas fa-box"></i>';
+                        openModal(productName, price, iconHtml);
+                    }
+                }
+            }
+        });
+
+        // Страницы с контентом (полностью из предыдущего ответа)
+        const pages = {
+            privileges: `
+                <h2 class="page-title"><i class="fas fa-crown"></i> Привилегии</h2>
+                <div class="donate-grid">
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-user-astronaut"></i><h3>Гость</h3></div><div class="price-label">ЦЕНА</div><span class="price">15 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-coins"></i><h3>Купец</h3></div><div class="price-label">ЦЕНА</div><span class="price">20 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-bomb"></i><h3>Крипер</h3></div><div class="price-label">ЦЕНА</div><span class="price">50 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-user-tie"></i><h3>Дворянин</h3></div><div class="price-label">ЦЕНА</div><span class="price">79 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-star"></i><h3>Элита</h3></div><div class="price-label">ЦЕНА</div><span class="price">129 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-gem"></i><h3>Призма</h3></div><div class="price-label">ЦЕНА</div><span class="price">179 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-hammer"></i><h3>Архитектор</h3></div><div class="price-label">ЦЕНА</div><span class="price">329 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-dragon"></i><h3>Титан</h3></div><div class="price-label">ЦЕНА</div><span class="price">499 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-shield-halved"></i><h3>Легионер</h3></div><div class="price-label">ЦЕНА</div><span class="price">749 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-hat-wizard"></i><h3>Архимаг</h3></div><div class="price-label">ЦЕНА</div><span class="price">990 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-crown"></i><h3>Властитель</h3></div><div class="price-label">ЦЕНА</div><span class="price">1489 ₽</span></div><button class="buy-button">Купить</button></div>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; opacity:0.6;">✦ 11 привилегий — от эконома до элиты ✦</p>
+            `,
+            'don-currency': `
+                <h2 class="page-title"><i class="fas fa-gem"></i> Рубины</h2>
+                <div class="donate-grid">
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cube"></i><h3>Рубины x150</h3></div><div class="price-label">ЦЕНА</div><span class="price">59 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Рубины x500</h3></div><div class="price-label">ЦЕНА</div><span class="price">99 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Рубины x1500</h3></div><div class="price-label">ЦЕНА</div><span class="price">225 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Рубины x2500</h3></div><div class="price-label">ЦЕНА</div><span class="price">349 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Рубины x5000</h3></div><div class="price-label">ЦЕНА</div><span class="price">649 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Рубины x10000</h3></div><div class="price-label">ЦЕНА</div><span class="price">1199 ₽</span></div><button class="buy-button">Купить</button></div>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; opacity:0.6;">✦ Пополните баланс рубинов ✦</p>
+            `,
+            'cases': `
+                <h2 class="page-title"><i class="fas fa-box"></i> Кейсы с префиксом</h2>
+                <div class="donate-grid">
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cube"></i><h3>Префикс-кейс (1 шт.)</h3></div><div class="price-label">ЦЕНА</div><span class="price">29 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Префикс-кейсы (5 шт.)</h3></div><div class="price-label">ЦЕНА</div><span class="price">99 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes-stack"></i><h3>Префикс-кейсы (15 шт.)</h3></div><div class="price-label">ЦЕНА</div><span class="price">199 ₽</span></div><button class="buy-button">Купить</button></div>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; opacity:0.6;">✦ Открой кейс и получи уникальный префикс ✦</p>
+            `,
+            'other': `
+                <h2 class="page-title"><i class="fas fa-ellipsis-h"></i> Разное</h2>
+                <div class="donate-grid">
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-tag"></i><h3>Собственный ТИТУЛ в чате</h3></div><div class="price-label">ЦЕНА</div><span class="price">249 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-lock-open"></i><h3>Разбан</h3></div><div class="price-label">ЦЕНА</div><span class="price">199 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-globe"></i><h3>Разбан по IP</h3></div><div class="price-label">ЦЕНА</div><span class="price">259 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-comment-slash"></i><h3>Размут</h3></div><div class="price-label">ЦЕНА</div><span class="price">99 ₽</span></div><button class="buy-button">Купить</button></div>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; opacity:0.6;">✦ Услуги для комфортной игры ✦</p>
+            `,
+            'support': `
+                <h2 class="page-title"><i class="fas fa-headset"></i> Служба поддержки</h2>
+                <div class="support-grid">
+                    <a href="https://vk.ru/club236631021" class="support-card" target="_blank" rel="noopener">
+                        <i class="fab fa-vk"></i>
+                        <h3>ВКонтакте</h3>
+                        <p>Напишите нам в сообщения группы</p>
+                        <div class="contact-info">vk.ru/club236631021</div>
+                    </a>
+                    <a href="https://t.me/Quarthclub" class="support-card" target="_blank" rel="noopener">
+                        <i class="fab fa-telegram"></i>
+                        <h3>Telegram</h3>
+                        <p>Оперативная поддержка в Telegram</p>
+                        <div class="contact-info">@Quarthclub</div>
+                    </a>
+                </div>
+                <div class="support-note">
+                    <i class="fas fa-info-circle"></i> Среднее время ответа: до 2 часов (10:00–22:00 МСК).<br>
+                    По вопросам покупок прикладывайте скриншот чека.
+                </div>
+            `,
+            'rules': `
+                <h2 class="page-title"><i class="fas fa-scroll"></i> Правила проекта</h2>
+                <div class="rules-container">
+                    <div class="rules-section">
+                        <h3>⋆✩⋆ ОБЩИЕ ПРАВИЛА ⋆✩⋆</h3>
+                        <p>Любые нарушения в чатах, неблокируемых мутом (/ac, /bc, % и т.п.), а также в постройках, предметах, кастомизации (/prefix, /vjoinmsg, клан, регион и т.д.) и всём подобном – наказуемы блокировкой на время, указанным в нарушенном правиле.</p>
+                    </div>
+                    <div class="rules-section">
+                        <h3>Раздел 2. Правила поведения в чате на всем сервере</h3>
+                        <h4>2.1. Оскорбительное поведение в сторону пользователей.</h4>
+                        <p>Запрещено употребление оскорблений, унижений в любой форме в сторону игроков и/или их родственников во всех игровых чатах на сервере.</p>
+                        <p><em>Примечания:</em> I. При особо тяжёлых нарушениях (без упоминания родственников) разрешается выдавать блокировку чата сроком до 12 часов. II. Оскорбление самого себя не наказывается.</p>
+                        <p><strong>Наказание:</strong></p>
+                        <ul>
+                            <li>I. Блокировка чата на 1 час (При употреблении оскорблений, унижений в сторону игроков, а также при затрагивании или упоминании родственников в негативном ключе)</li>
+                            <li>II. Блокировка чата на 4 часа (При употреблении нецензурной брани и её производных (любых слов от «х*й», «п*зда», «еб*л», «бл*дь») в качестве оскорбления, унижения)</li>
+                            <li>III. Блокировка чата на 12 часов (При употреблении оскорблений, унижений в сторону родственников) При особо тяжких нарушениях - блокировка чата выдаётся на 24 часа.</li>
+                            <li>IV. "Блокировка чата на 4 часа (При употреблении нецензурной брани и её производных ...)" – наказывается употребление производных слов. ВАЖНО: Наказание не выдаётся, если игрок использует НЕЦЕНЗУРНУЮ БРАНЬ (МАТ) без оскорблений (например: "ебать", "хуй", "блять"). Обращайте внимание на контекст!</li>
+                        </ul>
+
+                        <h4>2.1.1. Угрозы</h4>
+                        <p>Запрещены всевозможные угрозы и/или запугивания в сторону игроков, не относящиеся к игровому процессу, а также угрозы разглашением личной информации, шантаж.</p>
+                        <p><strong>Наказание:</strong></p>
+                        <ul>
+                            <li>I. Блокировка чата на 2 часа. (При угрозах и запугиваниях)</li>
+                            <li>II. Блокировка аккаунта на 3 дня. (При угрозах разглашением личной информации, шантаже)</li>
+                        </ul>
+
+                        <h4>2.2. Спам/Флуд</h4>
+                        <p>Запрещена отправка одинаковых сообщений от 3 раз за минуту, бессмысленных сообщений (более 10 символов).</p>
+                        <p><strong>Наказание:</strong> Блокировка чата на 30 минут.</p>
+
+                        <h4>2.2.1 Организация спама/флуда</h4>
+                        <p>Запрещена публикация сообщений, призывающих к спаму/флуду, а также сговор с игроками.</p>
+                        <p><strong>Наказание:</strong> Блокировка чата на 1 час.</p>
+
+                        <h4>2.3. Реклама</h4>
+                        <p>Запрещено размещение IP-адресов других проектов, ссылок на сторонние ресурсы (YouTube, Discord, VK и т.п.).</p>
+                        <p><strong>Наказание:</strong> Блокировка IP-адреса на 90 дней, блокировка аккаунта навсегда и снятие привилегий.</p>
+
+                        <h4>2.3.1 Упоминание сторонних проектов</h4>
+                        <p>Запрещено упоминание сторонних серверов/проектов по Minecraft.</p>
+                        <p><strong>Наказание:</strong> Блокировка чата на 6 часов.</p>
+
+                        <h4>2.3.2 Завлечение на другой проект</h4>
+                        <p>Запрещены любые попытки завлечь игрока на сторонний проект.</p>
+                        <p><strong>Наказание:</strong> Блокировка аккаунта на 7 дней, при повторе – 30 дней.</p>
+
+                        <h4>2.4. Попрошайничество</h4>
+                        <p>Запрещено выпрашивание привилегий, кейсов, валюты, прав.</p>
+                        <p><strong>Наказание:</strong> Предупреждение (/warn), при повторе – блокировка чата на 30 минут.</p>
+
+                        <h4>2.5. Подстрекательство к нарушению правил</h4>
+                        <p>Запрещена провокация игроков к нарушению правил.</p>
+                        <p><strong>Наказание:</strong> Половина срока наказания, которое получил бы провоцируемый, но не менее 3 часов.</p>
+
+                        <h4>2.5.1. Провокация на вред себе или другим</h4>
+                        <p>Запрещены сообщения, направленные на психологическое давление или провоцирование на непоправимые действия.</p>
+                        <p><strong>Наказание:</strong> Блокировка аккаунта на 2 дня.</p>
+
+                        <h4>2.5.2. Призыв покинуть проект/не покупать услуги</h4>
+                        <p>Запрещено массово призывать к уходу с проекта или отказу от покупок.</p>
+                        <p><strong>Наказание:</strong> Блокировка аккаунта на 3 дня, при повторе – навсегда и снятие привилегий.</p>
+
+                        <h4>2.6. Введение в заблуждение</h4>
+                        <p>Запрещено разглашение ложных сведений о сервере, введение в заблуждение.</p>
+                        <p><strong>Наказание:</strong> Блокировка чата на 4 часа.</p>
+
+                        <h4>2.6.1. Запрещённые обсуждения</h4>
+                        <p>Запрещены сообщения о читах, способах обхода анти-чита и т.п.</p>
+                        <p><strong>Наказание:</strong> Блокировка чата на 5 часов.</p>
+
+                        <h4>2.6.2. Разглашение внутренней информации</h4>
+                        <p>Запрещено разглашать внутреннюю информацию о проекте.</p>
+                        <p><strong>Наказание:</strong> Блокировка IP на 90 дней, аккаунта навсегда, снятие привилегий.</p>
+
+                        <h4>2.6.3. Деанонимизация</h4>
+                        <p>Запрещено разглашение личной информации игроков без их согласия.</p>
+                        <p><strong>Наказание:</strong> Блокировка IP на 90 дней, аккаунта навсегда, снятие привилегий.</p>
+
+                        <h4>2.7. Разжигание острых тем</h4>
+                        <p>Запрещена пропаганда политики, религии, нацизма, расизма и т.п.</p>
+                        <p><strong>Наказание:</strong> Блокировка аккаунта на 5 дней.</p>
+
+                        <h4>2.7.1 Распространение запрещённых материалов</h4>
+                        <p>Запрещено обсуждение и распространение незаконных материалов.</p>
+                        <p><strong>Наказание:</strong> Блокировка аккаунта на 7 дней.</p>
+
+                        <h4>2.7.2 Пропаганда запрещённых организаций</h4>
+                        <p>Запрещено распространение информации о сексуальной ориентации, педофилии, зоофилии.</p>
+                        <p><strong>Наказание:</strong> Блокировка чата на 4 часа.</p>
+
+                        <h4>2.8. Оскорбление Персонала Проекта</h4>
+                        <p>Запрещено оскорбление/унижение в сторону персонала.</p>
+                        <p><strong>Наказание:</strong> Относительно модерации: блокировка на 1 день (родственники – 3 дня). Относительно администрации: блокировка на 3 дня (родственники – 7 дней).</p>
+
+                        <h4>2.8.1. Оскорбление Проекта</h4>
+                        <p>Запрещены негативные высказывания в сторону проекта.</p>
+                        <p><strong>Наказание:</strong> Блокировка IP и аккаунта на 5 дней.</p>
+
+                        <h4>2.8.2 Негативное отношение к Персоналу и серверу</h4>
+                        <p>Запрещено негативное отношение, клевета.</p>
+                        <p><strong>Наказание:</strong> Блокировка чата на 2 часа (при негативе), на 5 часов (при клевете).</p>
+                    </div>
+
+                    <div class="rules-section">
+                        <h3>Раздел 3. Регистрация и использование аккаунта</h3>
+                        <h4>3.1. Передача аккаунта</h4>
+                        <p>Запрещено разглашать данные для входа, продавать/покупать аккаунты.</p>
+                        <p><strong>Наказание:</strong> Блокировка аккаунта навсегда и снятие привилегий.</p>
+
+                        <h4>3.2. Взлом аккаунтов</h4>
+                        <p>Запрещены угрозы, попытки взлома, кража аккаунтов.</p>
+                        <p><strong>Наказание:</strong> Блокировка IP на 90 дней, аккаунта навсегда, снятие привилегий, чёрный список.</p>
+
+                        <h4>3.3. Недопустимый никнейм</h4>
+                        <p>Запрещено использовать никнеймы с оскорблениями, рекламой, схожие с персоналом и т.п.</p>
+                        <p><strong>Наказание:</strong> Блокировка аккаунта навсегда и снятие привилегии.</p>
+                    </div>
+
+                    <div class="rules-section">
+                        <h3>Раздел 4. Правила построек и кастомизация</h3>
+                        <h4>4.1. Недопустимые постройки</h4>
+                        <p>Запрещено создание построек с нацистской символикой, 18+ и т.п.</p>
+                        <p><strong>Наказание:</strong> Блокировка аккаунта на 12 часов и снос постройки.</p>
+
+                        <h4>4.2. Запрещённая кастомизация</h4>
+                        <p>Запрещено устанавливать никнеймы, префиксы, сообщения, содержащие оскорбления, цвет &k, копирующие персонал, рекламу и т.п.</p>
+                        <p><strong>Наказание:</strong> При первом нарушении – блокировка на 3 часа с пометкой исправить, при повторе – на 12 часов.</p>
+                    </div>
+
+                    <div class="rules-section">
+                        <h3>Раздел 5. Использование команд наказаний</h3>
+                        <h4>5.1. Некорректная выдача наказаний</h4>
+                        <p>Запрещено выдавать наказания не по правилам, не по сроку, самому себе, персоналу, завышать сроки.</p>
+                        <p><strong>Наказание:</strong> За /warn/jail/vkill – 4 часа, /kick/mute – 6 часов, /ban – 12 часов. При 7+ нарушениях – блокировка на 30 дней и снятие привилегий.</p>
+
+                        <h4>5.2. Отсутствие доказательств</h4>
+                        <p>Запрещена выдача наказания без доказательств.</p>
+                        <p><strong>Наказание:</strong> Блокировка аккаунта на 1 день. При 7+ нарушениях – 30 дней и снятие привилегий.</p>
+
+                        <h4>5.3. Злоупотребление наказаниями</h4>
+                        <p>Запрещено выдавать наказания с неадекватной причиной.</p>
+                        <p><strong>Наказание:</strong> Блокировка аккаунта на 3 дня. При 3+ нарушениях – 30 дней и снятие привилегий.</p>
+
+                        <h4>5.4. Снятие корректного наказания</h4>
+                        <p>Запрещено снимать корректно выданное наказание.</p>
+                        <p><strong>Наказание:</strong> Блокировка аккаунта на 1 день. При 7+ нарушениях – 30 дней и снятие привилегий.</p>
+
+                        <h4>5.5. Спам командами</h4>
+                        <p>Запрещено вводить 3 и более схожих команд за минуту.</p>
+                        <p><strong>Наказание:</strong> Блокировка аккаунта на 4 часа, при повторе – 12 часов.</p>
+
+                        <h4>5.6. Обход наказаний</h4>
+                        <p>Запрещено заходить с других аккаунтов при действующей блокировке.</p>
+                        <p><strong>Наказание:</strong> Сумма сроков нарушений, но не более 3 дней. При массовом обходе – блокировка IP на 90 дней и аккаунта навсегда.</p>
+                    </div>
+
+                    <div class="rules-section">
+                        <h3>Раздел 6. Вредоносная деятельность</h3>
+                        <h4>6.1. Вред Проекту</h4>
+                        <p>Запрещены действия, вызывающие лаги, выключение сервера, порча спавна и т.п.</p>
+                        <p><strong>Наказание:</strong> При некритичном – блокировка на 10 дней, при критичном – IP на 90 дней, аккаунт навсегда, снятие привилегий.</p>
+
+                        <h4>6.1.1. Багоюз</h4>
+                        <p>Запрещено использование недоработок сервера, багов, дюпов.</p>
+                        <p><strong>Наказание:</strong> Блокировка от 1 до 5 дней (некритично) или IP на 90 дней + навсегда (критично).</p>
+
+                        <h4>6.2. Коммерческая деятельность</h4>
+                        <p>Запрещена продажа чего-либо за реальную валюту вне сайта.</p>
+                        <p><strong>Наказание:</strong> IP на 90 дней, аккаунт навсегда, снятие привилегий.</p>
+
+                        <h4>6.3. Помеха работе Персонала</h4>
+                        <p>Запрещена выдача себя за персонала, введение в заблуждение, создание помех, укрытие нарушителей, убийство персонала вне PVP и т.п.</p>
+                        <p><strong>Наказание:</strong> За выдачу себя – блокировка чата на 3 часа; за помехи – блокировка аккаунта на 6 часов; за подделку доказательств – IP на 90 дней, аккаунт навсегда, снятие привилегий.</p>
+
+                        <h4>6.4. Читерство</h4>
+                        <p>Запрещено использование читов, чит-клиентов, запрещённых модификаций.</p>
+                        <p><strong>Наказание:</strong> Для основных режимов – IP на 90 дней, аккаунт навсегда, снятие привилегий. Для анархии/бета-гриф/SkyPVP – IP и аккаунт на 40 дней (при признании – 20 дней).</p>
+
+                        <h4>6.5. Совместная игра с читером</h4>
+                        <p>Запрещено любое дружеское взаимодействие с игроком, использующим читы.</p>
+                        <p><strong>Наказание:</strong> Блокировка аккаунта на 30 дней (для Survival – 7 дней). При повторе – IP и аккаунт на 15 дней.</p>
+                    </div>
+
+                    <div class="rules-section">
+                        <h3>Раздел 7. Правила режима «Классическое Выживание»</h3>
+                        <h4>7.1. Помеха в регионе</h4>
+                        <p>Запрещена помеха в чужом регионе без согласия.</p>
+                        <p><strong>Наказание:</strong> Предупреждение, при повторе – блокировка на 2 часа.</p>
+
+                        <h4>7.2. Вред региону</h4>
+                        <p>Запрещён обман с целью вреда региону, постройка заграждений, заливание жидкостями.</p>
+                        <p><strong>Наказание:</strong> Блокировка на 5 дней, при 3+ – 14 дней и снятие привилегии.</p>
+
+                        <h4>7.3. Гриферство</h4>
+                        <p>Запрещено создание ловушек, обман в торговле.</p>
+                        <p><strong>Наказание:</strong> Блокировка на 12 часов.</p>
+
+                        <h4>7.4. Помеха на Spleef-арене</h4>
+                        <p>Запрещено объединение или затягивание игры.</p>
+                        <p><strong>Наказание:</strong> Блокировка на 7 часов.</p>
+
+                        <h4>7.5. Помеха на аренах спавна</h4>
+                        <p>Запрещено использование плюшек, гаджетов, мешающих PVP.</p>
+                        <p><strong>Наказание:</strong> Предупреждение, при повторе – блокировка на 3 часа.</p>
+
+                        <h4>7.6. Помеха при помощи прав</h4>
+                        <p>Запрещено злоупотребление командами привилегий (телепортация без согласия, троллинг).</p>
+                        <p><strong>Наказание:</strong> Предупреждение, при повторе – блокировка на 8 часов.</p>
+
+                        <h4>7.7. Убийство при помощи прав</h4>
+                        <p>Запрещено использование команд для убийства игроков (lightning, lifttroll и т.п.) без согласия.</p>
+                        <p><strong>Наказание:</strong> Блокировка на 2 дня, при 5+ – 14 дней и снятие привилегии.</p>
+
+                        <h4>7.8. Вред региону при помощи прав</h4>
+                        <p>Запрещено использование доступа к регионам для вреда.</p>
+                        <p><strong>Наказание:</strong> Незначительный вред – блокировка на 3 дня; повторно – навсегда и снятие привилегии; критический вред – навсегда и снятие.</p>
+
+                        <h4>7.9. Глобальная порча ландшафта</h4>
+                        <p>Запрещена порча ландшафта в крупных размерах.</p>
+                        <p><strong>Наказание:</strong> Блокировка на 3 дня и восстановление, при повторе – 7 дней.</p>
+                    </div>
+
+                    <div class="rules-section">
+                        <h3>Раздел 8. Правила режима «Гриферское Выживание»</h3>
+                        <h4>8.1. Злоупотребление привилегией</h4>
+                        <p>Запрещено использование донатерских прав, нарушающих игровой процесс.</p>
+                        <p><strong>Наказание:</strong> Блокировка от 1 до 7 дней, при 3+ – 30 дней и снятие привилегии.</p>
+                    </div>
+
+                    <div class="rules-section">
+                        <h3>Раздел 9. Правила режима «Мини-игры»</h3>
+                        <h4>9.1. Задержка игры</h4>
+                        <p>Запрещено затягивание игры без тактики (столбы в небо, прятки).</p>
+                        <p><strong>Наказание:</strong> Блокировка на 6 часов.</p>
+
+                        <h4>9.2. Игра против своей команды</h4>
+                        <p>Запрещено создавать помехи своей команде.</p>
+                        <p><strong>Наказание:</strong> Блокировка на 12 часов.</p>
+
+                        <h4>9.3. Тиминг</h4>
+                        <p>Запрещено объединение с вражеской командой.</p>
+                        <p><strong>Наказание:</strong> Блокировка на 12 часов.</p>
+
+                        <h4>9.4. Накрутка статистики</h4>
+                        <p>Запрещены любые способы накрутки.</p>
+                        <p><strong>Наказание:</strong> IP и аккаунт на 3 дня, сброс статистики.</p>
+
+                        <h4>9.5. Злоупотребление полными правами</h4>
+                        <p>Запрещено использование прав Staff для преимущества или помех.</p>
+                        <p><strong>Наказание:</strong> Незначительное – 1 день, серьёзное – 7 дней, повторно – навсегда и снятие.</p>
+
+                        <h4>9.6. Использование нелегальных предметов</h4>
+                        <p>Запрещено использование предметов, не предусмотренных игрой.</p>
+                        <p><strong>Наказание:</strong> Блокировка на 3 дня, при 3+ – 14 дней и снятие привилегии.</p>
+                    </div>
+
+                    <div class="rule-note">
+                        ※ Полная версия правил может быть дополнена. Следите за обновлениями в группе ВКонтакте.
+                    </div>
+                </div>
+            `
+        };
+
+        const sectionBtns = document.querySelectorAll('.section-btn');
+        const contentArea = document.getElementById('contentArea');
+        const rulesTab = document.getElementById('rulesTab');
+        const supportTab = document.getElementById('supportTab');
+
+        function setActivePage(pageId) {
+            sectionBtns.forEach(btn => {
+                if (btn.dataset.page === pageId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            if (pages[pageId]) {
+                contentArea.innerHTML = pages[pageId];
+            } else {
+                contentArea.innerHTML = pages['privileges'];
+            }
+        }
+
+        sectionBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const page = e.currentTarget.dataset.page;
+                setActivePage(page);
+            });
+        });
+
+        rulesTab.addEventListener('click', (e) => {
+            e.preventDefault();
+            setActivePage('rules');
+        });
+
+        supportTab.addEventListener('click', (e) => {
+            e.preventDefault();
+            setActivePage('support');
+        });
+
+        setActivePage('privileges');
+    </script>
+</body>
+</html>
